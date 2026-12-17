@@ -1,0 +1,62 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px; }
+header { text-align: center; margin-bottom: 24px; }
+header p { color: #94a3b8; margin: 6px 0 12px; }
+
+.estado { font-size: .8rem; padding: 4px 12px; border-radius: 99px; }
+.sim { background: #1e3a8a; }
+.ok { background: #166534; }
+.mal { background: #991b1b; }
+.error { background: #7f1d1d; padding: 12px; border-radius: 10px; margin-bottom: 16px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 18px;
+  padding: 24px;
+  text-align: center;
+  transition: border-color .3s, box-shadow .3s;
+}
+.card.activa { border-color: #facc15; box-shadow: 0 0 30px #facc1555; }
+.card h2 { font-size: 1.1rem; }
+.card p { color: #94a3b8; margin: 6px 0 16px; }
+
+.bombillo {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #475569;
+  transition: background .3s, box-shadow .3s;
+}
+.activa .bombillo { background: #fde047; box-shadow: 0 0 35px 8px #facc15aa; }
+
+.botones { display: flex; gap: 10px; }
+button {
+  flex: 1;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #334155;
+  color: #e2e8f0;
+}
+button.on[aria-pressed='true'] { background: #facc15; color: #1c1917; }
+button.off[aria-pressed='true'] { background: #64748b; }
+button:disabled { opacity: .5; cursor: wait; }
+button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
